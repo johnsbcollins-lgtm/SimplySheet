@@ -1,0 +1,186 @@
+/* SimplySheet styles. Plain CSS, no framework: the app is small, and every
+   rule here can be read in one sitting. Colors live in custom properties so
+   a dark theme only needs to redefine them. */
+
+:root {
+  --bg: #f6f5f1;
+  --surface: #ffffff;
+  --text: #1d1d1b;
+  --muted: #6b6a65;
+  --border: #e2e0d8;
+  --accent: #2f5d50;        /* deep green: buttons, selected options */
+  --accent-soft: #e3eee9;
+  --warn-bg: #fff6e0;
+  --warn-text: #7a5300;
+  --error-bg: #fdecea;
+  --error-text: #8a1c12;
+  --radius: 10px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #171816;
+    --surface: #212320;
+    --text: #ecebe6;
+    --muted: #a3a29b;
+    --border: #353732;
+    --accent: #7fc1a9;
+    --accent-soft: #24332d;
+    --warn-bg: #3a2f14;
+    --warn-text: #f3d48a;
+    --error-bg: #3b1d1a;
+    --error-text: #f4b3aa;
+  }
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 40px 20px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.masthead h1 { margin: 0; font-size: 2rem; letter-spacing: -0.02em; }
+.masthead p { margin: 4px 0 0; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+}
+.card h2 { margin: 0 0 14px; font-size: 1.15rem; }
+
+.muted { color: var(--muted); }
+.small { font-size: 0.875rem; }
+
+/* ---- Upload ---- */
+
+.dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 36px 20px;
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.dropzone:hover,
+.dropzone--active { border-color: var(--accent); background: var(--accent-soft); }
+.dropzone:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.dropzone--disabled { opacity: 0.55; cursor: progress; }
+.dropzone__title { font-weight: 600; }
+.dropzone__hint { color: var(--muted); font-size: 0.875rem; max-width: 36em; }
+
+/* Hidden from view but still reachable by keyboard and screen readers.
+   `display: none` would make the file input unusable without a mouse. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---- Messages ---- */
+
+.notice {
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+}
+.notice--warn { background: var(--warn-bg); color: var(--warn-text); }
+.notice--error { background: var(--error-bg); color: var(--error-text); white-space: pre-line; }
+
+.spinner {
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  vertical-align: -0.1em;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---- Piece facts ---- */
+
+.facts { margin: 0 0 12px; display: grid; gap: 4px; }
+.facts__row { display: grid; grid-template-columns: 140px 1fr; gap: 12px; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; }
+
+/* ---- Player ---- */
+
+.choice {
+  border: 0;
+  padding: 0;
+  margin: 0 0 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.choice legend { font-size: 0.875rem; color: var(--muted); margin-bottom: 6px; padding: 0; }
+
+button { font: inherit; cursor: pointer; }
+
+.choice__option {
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+}
+.choice__option:hover { border-color: var(--accent); }
+.choice__option--on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--surface);
+}
+
+.transport { display: flex; align-items: center; gap: 14px; }
+.primary {
+  min-width: 96px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--surface);
+  font-weight: 600;
+}
+.primary:hover { filter: brightness(1.08); }
+.progress {
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+.progress__fill { height: 100%; background: var(--accent); }
+.transport__time { min-width: 80px; text-align: right; font-variant-numeric: tabular-nums; }
+
+.link-button {
+  align-self: flex-start;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--accent);
+}
+.link-button:hover { text-decoration: underline; }
+
+a { color: var(--accent); }

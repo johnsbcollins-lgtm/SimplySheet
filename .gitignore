@@ -1,17 +1,21 @@
-# Local clone of the Audiveris source (install a release instead)
+# Local clone + build of the Audiveris source (see README: Setup)
 audiveris/
 
-# OMR output
+# Uploads and OMR output written by the API at runtime
+data/
 output/
 
 # Python
 __pycache__/
 *.pyc
+*.egg-info/
 .venv/
 venv/
+.pytest_cache/
 
-# Node
+# Node / frontend
 node_modules/
+frontend/dist/
 
 # OS / editors
 .DS_Store

@@ -1,0 +1,41 @@
+# Python packaging for the SimplySheet backend.
+#
+# Installing the project in "editable" mode (`pip install -e ".[dev]"`) makes
+# `import simplysheet` work from anywhere (the API server, tests, a REPL)
+# while still running the code straight out of `src/`, so edits take effect
+# without reinstalling.
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "simplysheet"
+version = "0.1.0"
+description = "Break sheet music into easy-to-learn practice steps."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "music21>=9.1",           # parse MusicXML, analyze it, write MIDI
+    "fastapi>=0.110",         # HTTP API
+    "uvicorn[standard]>=0.29", # server that runs the FastAPI app
+    "python-multipart>=0.0.9", # lets FastAPI accept file uploads
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8,<9.2",  # 9.2.0 crashes at startup (INTERNALERROR in NodeId)
+    "httpx>=0.27",  # used by FastAPI's TestClient
+    "mido>=1.3",    # reads MIDI back in tests to check tempo and length
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Lets the tests import `simplysheet` even if nobody ran `pip install -e .`.
+pythonpath = ["src"]
+markers = [
+    "slow: runs the real Audiveris (~30 s). Skip with: pytest -m 'not slow'",
+]
