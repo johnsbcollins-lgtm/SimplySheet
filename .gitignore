@@ -1,0 +1,22 @@
+# Local clone of the Audiveris source (install a release instead)
+audiveris/
+
+# OMR output
+output/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node
+node_modules/
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
+
+# Secrets
+.env
